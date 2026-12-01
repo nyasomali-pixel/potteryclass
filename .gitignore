@@ -1,0 +1,16 @@
+# 비밀키 및 환경변수 파일 (절대 깃허브에 올리지 않음)
+.env
+.env.local
+.env.*.local
+js/firebase-config.js
+
+# Vercel / Firebase 임시 폴더
+.vercel/
+.firebase/
+firebase-debug.log
+firestore-debug.log
+
+# 에디터 및 운영체제 임시 파일
+.DS_Store
+Thumbs.db
+node_modules/

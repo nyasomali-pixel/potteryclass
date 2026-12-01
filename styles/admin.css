@@ -1,0 +1,353 @@
+/* Admin SaaS Console Styles (PRD §09, §17, §24) */
+body.mode-admin {
+  background: var(--a-bg);
+  color: var(--a-text);
+}
+
+.admin-login-wrap {
+  max-width: 440px;
+  margin: 48px auto;
+  padding: var(--sp-4);
+}
+
+.admin-login-card {
+  background: var(--a-surface);
+  border: 1px solid var(--a-border);
+  border-radius: var(--r-xl);
+  padding: var(--sp-6);
+  box-shadow: var(--shadow-md);
+}
+
+.admin-layout {
+  display: flex;
+  min-height: calc(100vh - 54px);
+}
+
+.admin-sidebar {
+  width: 236px;
+  flex-shrink: 0;
+  background: var(--a-navy);
+  color: #E2E8F0;
+  padding: var(--sp-4) var(--sp-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.admin-nav-btn {
+  width: 100%;
+  text-align: left;
+  padding: 10px 14px;
+  border-radius: var(--r-md);
+  border: none;
+  background: transparent;
+  color: #CBD5E1;
+  font-size: 0.92rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.admin-nav-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+}
+
+.admin-nav-btn.active {
+  background: #FFFFFF;
+  color: var(--a-navy);
+}
+
+.admin-main {
+  flex: 1;
+  min-width: 0;
+  padding: var(--sp-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+@media (max-width: 900px) {
+  .admin-layout {
+    flex-direction: column;
+  }
+  .admin-sidebar {
+    width: 100%;
+    flex-direction: row;
+    overflow-x: auto;
+    padding: var(--sp-2) var(--sp-3);
+  }
+  .admin-nav-btn {
+    width: auto;
+    white-space: nowrap;
+  }
+}
+
+/* Task Center Banner (PRD §09) */
+.task-center {
+  background: var(--a-surface);
+  border: 1px solid var(--a-border);
+  border-radius: var(--r-lg);
+  padding: var(--sp-3) var(--sp-4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+}
+
+.task-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.task-pill {
+  min-height: 36px;
+  padding: 4px 12px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--a-border);
+  background: var(--a-bg);
+  font-size: 0.82rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.task-pill.urgent {
+  background: var(--s-danger-bg);
+  color: var(--s-danger-fg);
+  border-color: #FCA5A5;
+}
+
+.task-pill.warn {
+  background: var(--s-warn-bg);
+  color: var(--s-warn-fg);
+  border-color: #FCD34D;
+}
+
+/* Admin Cards & Tables */
+.a-card {
+  background: var(--a-surface);
+  border: 1px solid var(--a-border);
+  border-radius: var(--r-lg);
+  padding: var(--sp-4);
+  box-shadow: var(--shadow-sm);
+}
+
+.a-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--sp-3);
+}
+
+.a-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--a-navy);
+}
+
+.a-btn {
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--a-border);
+  background: var(--a-surface);
+  color: var(--a-text);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.a-btn-primary {
+  background: var(--a-navy);
+  color: #FFFFFF;
+  border-color: var(--a-navy);
+}
+
+.a-btn-primary:hover:not(:disabled) {
+  background: var(--a-navy-hover);
+}
+
+.a-btn-danger {
+  background: var(--s-danger-bg);
+  color: var(--s-danger-fg);
+  border-color: #FCA5A5;
+}
+
+.a-btn-sm {
+  min-height: 34px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+}
+
+.a-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-3);
+}
+
+.a-input, .a-select {
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--a-border);
+  background: #FFFFFF;
+  font-size: 0.88rem;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.a-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+.a-table th, .a-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--a-border);
+  vertical-align: middle;
+}
+
+.a-table th {
+  background: #F8FAFC;
+  color: var(--a-text-muted);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.a-table tr:hover td {
+  background: #F8FAFC;
+}
+
+/* Admin Calendar Grid */
+.a-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(110px, 1fr));
+  gap: 6px;
+}
+
+.a-cal-cell {
+  min-height: 98px;
+  border: 1px solid var(--a-border);
+  border-radius: var(--r-sm);
+  padding: 6px;
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.a-cal-cell.closed {
+  background: #F8FAFC;
+  border-style: dashed;
+}
+
+.a-cal-date {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--a-text-muted);
+  display: flex;
+  justify-content: space-between;
+}
+
+.a-slot-pill {
+  width: 100%;
+  min-height: 28px;
+  padding: 3px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--a-border);
+  background: var(--a-navy-soft);
+  color: var(--a-navy);
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.a-slot-pill.full {
+  background: var(--s-warn-bg);
+  color: var(--s-warn-fg);
+}
+
+.a-slot-pill.closed {
+  background: var(--s-neutral-bg);
+  color: var(--s-neutral-fg);
+  text-decoration: line-through;
+}
+
+/* KPI Grid */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-4);
+}
+
+.kpi-card {
+  background: var(--a-surface);
+  border: 1px solid var(--a-border);
+  border-radius: var(--r-md);
+  padding: var(--sp-3) var(--sp-4);
+}
+
+.kpi-label {
+  font-size: 0.78rem;
+  color: var(--a-text-muted);
+  font-weight: 600;
+}
+
+.kpi-val {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--a-navy);
+  margin-top: 4px;
+}
+
+/* Right Detail Drawer */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  z-index: 95;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.drawer-panel {
+  width: min(100vw, 480px);
+  height: 100%;
+  background: #FFFFFF;
+  padding: var(--sp-5);
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+/* Print A4 Today's Roster (PRD §24) */
+@media print {
+  .app-topbar, .admin-sidebar, .task-center, .no-print {
+    display: none !important;
+  }
+  body, .admin-main, .a-card {
+    background: #FFFFFF !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+}

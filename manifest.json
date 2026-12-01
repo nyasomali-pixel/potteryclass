@@ -1,0 +1,17 @@
+{
+  "name": "온기 도예 공방 — 원데이 클래스 예약",
+  "short_name": "온기 도예",
+  "description": "비회원 도자기 원데이 클래스 예약 및 공방 운영 관리 웹앱",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF7F2",
+  "theme_color": "#A66B50",
+  "icons": [
+    {
+      "src": "./assets/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

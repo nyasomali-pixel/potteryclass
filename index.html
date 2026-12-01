@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="theme-color" content="#A66B50" />
+  <title>온기 도예 공방 — 원데이 클래스 예약</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/customer.css" />
+  <link rel="stylesheet" href="./styles/admin.css" />
+</head>
+<body>
+  <header class="app-topbar no-print">
+    <a href="./index.html" class="brand-chip">
+      <img src="./assets/logo.svg" alt="온기 도예 공방 로고" />
+      <span>온기 도예 공방</span>
+    </a>
+    <div class="topbar-controls">
+      <span class="sim-badge" title="PG·알림·Firebase 인증이 브라우저 로컬 시뮬레이션으로 동작합니다.">테스트/시뮬레이션 모드</span>
+      <div class="mode-switch" role="group" aria-label="화면 모드 전환">
+        <button type="button" class="mode-btn active" id="mode-customer-btn">고객 예약</button>
+        <button type="button" class="mode-btn" id="mode-admin-btn">운영자 콘솔</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="offline-banner" class="offline-banner hidden" role="alert">
+    인터넷 연결을 확인해 주세요. 오프라인 상태에서는 예약을 제출할 수 없습니다.
+  </div>
+
+  <div id="app-root"></div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
