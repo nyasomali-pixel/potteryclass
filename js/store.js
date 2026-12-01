@@ -1229,12 +1229,20 @@ class PotteryStore {
       const raw = sessionStorage.getItem(ADMIN_SESSION_KEY);
       if (!raw) return null;
       const parsed = JSON.parse(raw);
+      if (parsed.isRealGoogle) return parsed;
       const admin = this.db.admins[parsed.uid];
       if (!admin || !admin.active) return null;
       return admin;
     } catch {
       return null;
     }
+  }
+
+  adminLoginWithGoogleUser(googleUser) {
+    sessionStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify({ ...googleUser, loginAt: nowMs() }));
+    this._addAudit(googleUser.uid, 'ADMIN_GOOGLE_LOGIN', this.db.studioId, { email: googleUser.email });
+    this._commit();
+    return { ok: true, data: googleUser };
   }
 
   adminLogin(uid) {

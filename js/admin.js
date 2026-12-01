@@ -1,5 +1,6 @@
 // Admin SaaS Console A01 ~ A07 (PRD §09, §24)
 import { store } from './store.js';
+import { initFirebaseAuth, signInWithGoogle, signOutGoogle } from './firebase-auth.js';
 import {
   escapeHtml,
   formatKRW,
@@ -101,12 +102,16 @@ export class AdminApp {
         <div class="admin-login-card">
           <h1 class="a-title" style="margin-bottom:8px;">운영자 콘솔 로그인 (A01)</h1>
           <p style="font-size:0.88rem;color:var(--a-text-muted);margin:0 0 var(--sp-4);">
-            승인된 Google 계정(UID)만 공방 운영 콘솔에 접근할 수 있습니다.
+            승인된 Google 계정만 공방 운영 콘솔에 접근할 수 있습니다.
           </p>
           <div style="display:grid;gap:10px;">
-            <button type="button" class="a-btn a-btn-primary" data-login-uid="uid-owner-01">Google 로그인: 김도예 대표 (OWNER)</button>
-            <button type="button" class="a-btn" data-login-uid="uid-staff-02">Google 로그인: 이물레 강사 (MANAGER)</button>
-            <button type="button" class="a-btn a-btn-danger" data-login-uid="uid-unapproved">미승인 계정 로그인 테스트 (T15)</button>
+            <button type="button" class="a-btn a-btn-primary" id="real-google-login-btn">🔐 실제 Google 아이디로 로그인</button>
+            <div style="border-top:1px solid var(--a-border);margin:6px 0;padding-top:10px;font-size:0.78rem;color:var(--a-text-muted);">
+              ▼ 테스트/시뮬레이션용 계정 (Firebase 설정 전에도 테스트 가능)
+            </div>
+            <button type="button" class="a-btn" data-login-uid="uid-owner-01">테스트: 김도예 대표 (OWNER)</button>
+            <button type="button" class="a-btn" data-login-uid="uid-staff-02">테스트: 이물레 강사 (MANAGER)</button>
+            <button type="button" class="a-btn a-btn-danger" data-login-uid="uid-unapproved">미승인 계정 차단 테스트 (T15)</button>
           </div>
         </div>
       </div>
@@ -682,6 +687,24 @@ export class AdminApp {
   }
 
   _bindA01() {
+    initFirebaseAuth();
+    const realBtn = this.root.querySelector('#real-google-login-btn');
+    if (realBtn) {
+      realBtn.addEventListener('click', async () => {
+        realBtn.disabled = true;
+        realBtn.textContent = 'Google 로그인 창 여는 중...';
+        const res = await signInWithGoogle();
+        if (!res.ok) {
+          showToast(res.error, 'error');
+          realBtn.disabled = false;
+          realBtn.textContent = '🔐 실제 Google 아이디로 로그인';
+          return;
+        }
+        store.adminLoginWithGoogleUser(res.user);
+        showToast(`${res.user.name}님(Google)으로 로그인되었습니다.`, 'success');
+        this.render();
+      });
+    }
     this.root.querySelectorAll('[data-login-uid]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const res = store.adminLogin(btn.dataset.loginUid);
@@ -710,7 +733,8 @@ export class AdminApp {
     });
     const logoutBtn = this.root.querySelector('#admin-logout-btn');
     if (logoutBtn) {
-      logoutBtn.addEventListener('click', () => {
+      logoutBtn.addEventListener('click', async () => {
+        await signOutGoogle();
         store.adminLogout();
         this.render();
       });
